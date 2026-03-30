@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Notes App</title>
+</head>
+<body>
+    <h1>Notes App (MVC Demo)</h1>
+
+    <!-- FORM (User Input) -->
+    <form method="POST">
+        {% csrf_token %}
+        <input type="text" name="title" placeholder="Title" required>
+        <br><br>
+        <textarea name="content" placeholder="Content" required></textarea>
+        <br><br>
+        <button type="submit">Add Note</button>
+    </form>
+
+    <hr>
+
+    <!-- DISPLAY NOTES -->
+    <h2>Saved Notes:</h2>
+
+    {% for note in notes %}
+        <h3>{{ note.title }}</h3>
+        <p>{{ note.content }}</p>
+        <hr>
+    {% empty %}
+        <p>No notes yet.</p>
+    {% endfor %}
+
+</body>
+</html>
